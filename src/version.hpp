@@ -5,8 +5,8 @@
 namespace suite {
 
 constexpr int kVersionMajor = 0;
-constexpr int kVersionMinor = 1;
-constexpr int kVersionMicro = 6;
-constexpr const char* kVersion = "0.3.0";
+constexpr int kVersionMinor = 3;
+constexpr int kVersionMicro = 1;
+constexpr const char* kVersion = "0.3.1";
 
 } // namespace suite
