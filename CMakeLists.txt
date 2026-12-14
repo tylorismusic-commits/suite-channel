@@ -47,7 +47,9 @@ set(LV2_DIR "${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}/lv2"
 
 find_package(PkgConfig REQUIRED)
 find_package(Threads REQUIRED)
-pkg_check_modules(LV2 REQUIRED IMPORTED_TARGET lv2)
+if(NOT APPLE)
+  pkg_check_modules(LV2 REQUIRED IMPORTED_TARGET lv2)
+endif()
 pkg_check_modules(CAIRO REQUIRED IMPORTED_TARGET cairo)
 pkg_check_modules(FREETYPE REQUIRED IMPORTED_TARGET freetype2)
 # The editor hosts are X11 today.  macOS builds the portable subset (DSP,
@@ -251,6 +253,7 @@ endif()  # APPLE / SUITE_X11
 # ---------------------------------------------------------------------------
 set(LV2_BUNDLE_DIR "${CMAKE_BINARY_DIR}/lv2/suite-channel.lv2")
 
+if(NOT APPLE)
 add_library(suite_channel_lv2 MODULE
   src/suite_channel_lv2.cpp
   ${SUITE_DSP_SOURCES})
@@ -264,6 +267,7 @@ set_target_properties(suite_channel_lv2 PROPERTIES
   PREFIX ""
   OUTPUT_NAME "suite_channel"
   LIBRARY_OUTPUT_DIRECTORY "${LV2_BUNDLE_DIR}")
+endif()
 
 if(SUITE_X11)
 add_library(suite_channel_lv2_ui MODULE
@@ -297,7 +301,9 @@ add_custom_target(suite_channel_lv2_bundle ALL
           ${SUITE_RESOURCE_FILES})
 endif()  # SUITE_X11
 
-install(TARGETS suite_channel_lv2 LIBRARY DESTINATION "${LV2_DIR}/suite-channel.lv2")
+if(NOT APPLE)
+  install(TARGETS suite_channel_lv2 LIBRARY DESTINATION "${LV2_DIR}/suite-channel.lv2")
+endif()
 if(SUITE_X11)
   install(TARGETS suite_channel_lv2_ui
           LIBRARY DESTINATION "${LV2_DIR}/suite-channel.lv2")
